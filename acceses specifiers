@@ -1,0 +1,40 @@
+class BankAccount:
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder        # Public attribute
+        self._balance = balance                     # Protected attribute
+        self.__pin = "1234"                         # Private attribute
+
+    def display_balance(self):
+        print(f"Account Holder: {self.account_holder}")
+        print(f"Balance: ₹{self._balance}")
+
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+            print(f"₹{amount} deposited successfully.")
+        else:
+            print("Invalid deposit amount.")
+
+    def withdraw(self, amount, pin):
+        if pin == self.__pin:
+            if amount <= self._balance:
+                self._balance -= amount
+                print(f"₹{amount} withdrawn successfully.")
+            else:
+                print("Insufficient balance.")
+        else:
+            print("Incorrect PIN.")
+
+    def _internal_audit(self):  # Protected method
+        print("Performing internal audit...")
+
+    def __reset_pin(self):      # Private method
+        self.__pin = "0000"
+        print("PIN has been reset.")
+
+# 🧪 Testing the class
+account = BankAccount("sriram gopi", 5000)
+
+# Public access
+account.display_balance()
+account.deposit(1500)
